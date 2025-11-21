@@ -101,3 +101,17 @@ Generate bootstrap archives
 `](https://github.com/termux/termux-packages/actions/workflows/bootstrap_archives.yml) to [`termux-packages` releases](https://github.com/termux/termux-packages/releases) and verifies the checksums when building the app.
 
 To build `termux-app` with the custom bootstrap build, run `Build` -> `Clean Project` in Android Studio, then replace/place the built bootstrap `zips` in `termux-app/app/src/main/cpp`. Add a `return` statement in first line of [`downloadBootstrap()`](https://github.com/termux/termux-app/blob/v0.118.0/app/build.gradle#L196) function in `termux-app/app/build.gradle` to prevent function from running so that the custom `bootstrap-*.zip` files don't get replaced with downloaded ones and then sync project with gradle files and build the apk.
+
+## Dependency Maintenance Special Cases
+
+### Special Reverse Dependencies
+
+- Most libraries do not require their reverse dependencies to be recompiled unless one of the '`X`' or '`Y`' ("major" or "minor") values in the version number format `X.Y.Z` is changed.
+
+- However, there are some exceptions for the library `qt6-qtbase`.
+  - When `qt6-qtbase` is updated to a new version, all other packages with `qt6-` at the start of their names should also be updated, even if only the '`Z`' ("patch") value in the version number format `X.Y.Z` is changed. 
+  - Additionally, these four packages are known to regularly require recompiling, and should be revision-bumped to recompile and redeploy in Termux, every single time that `qt6-qtbase` is updated to a new version, even if that version is described by upstream Qt release notes as "ABI compatible" with another Qt version (for example Qt 6.9<->6.10), and even if only the '`Z`' ("patch") value in the version number format `X.Y.Z` is changed (for example Qt 6.9.0<->6.9.1).
+    - `libqtxdg`
+    - `lxqt-panel`
+    - `lxqt-qtplugin`
+    - `qt6ct`
