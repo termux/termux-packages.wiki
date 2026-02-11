@@ -102,6 +102,9 @@ Build with debug information and turn of compiler optimizations.
 
 Build disabled package, i.e. located in directory `./disabled-packages`.
 
+> [!TIP]
+> Realistically, to build a disabled package, one would need to use `mv disabled-packages/packagename packages`, then repeat that for any dependencies that are also disabled, then build the package normally without `-D`. See [this issue](https://github.com/termux/termux-packages/issues/25945) for more information.
+
 
 
 #### `-f`
@@ -150,7 +153,9 @@ Specify directory where to place built package files (`*.deb`/`*.pkg.tar.xz`). D
 
 Pass necessary arguments to `make` or similar tool to make build quietly. May not work for all packages.
 
+#### `-Q`
 
+Use `set -x` to get function tracing and set `PS4` to a configuration that shows the line number of every line that executes.
 
 #### `-r`
 
@@ -322,68 +327,122 @@ Build starts at the moment of execution of `./build-package.sh` script and is sp
 
 
 
+## Utility Functions
+
+Utility functions can usually be used in any sequence and are not always necessary to call from `build.sh` explicitly, but when that is necessary, they should usually (but not always) be used within `termux_step_pre_configure`, depending on the situation. Utility functions are not overridable.
+
+| Function Name                                   | Description |
+|:----------------------------------------------- |:----------- |
+| `termux_error_exit`                             | Stop script and output error. |
+| `termux_download`                               | Download any file. |
+| `termux_download_ubuntu_packages`               | Download any Ubuntu packages to `$TERMUX_PKG_HOSTBUILD_DIR/ubuntu_packages`. |
+| `termux_setup_cmake`                            | Setup CMake configure system. |
+| `termux_setup_meson`                            | Setup Meson configure system. |
+| `termux_setup_ninja`                            | Setup Ninja make system. |
+| `termux_setup_gn`                               | Setup GN build system. |
+| `termux_setup_python_pip`                       | Setup Pip build system. |
+| `termux_setup_rust`                             | Setup Cargo build system. |
+| `termux_setup_cargo_c`                          | Setup Cargo C-ABI applet. |
+| `termux_setup_xmake`                            | Setup XMake build system. |
+| `termux_setup_cabal`                            | Setup Cabal build system. |
+| `termux_setup_jailbreak_cabal`                  | Setup `jailbreak-cabal` utility for removing version constraints from Haskell. |
+| `termux_setup_ghc`                              | Setup Haskell cross-compiler. |
+| `termux_setup_ghc_iserv`                        | Setup external interpreter to cross-compile haskell-template. |
+| `termux_setup_dotnet`                           | Setup .NET cross-compiler. |
+| `termux_setup_flang`                            | Setup Fortran cross-compiler. |
+| `termux_setup_ldc`                              | Setup D cross-compiler. |
+| `termux_setup_ldc_cross_config`                 | Setup a given `ldc2.conf` for cross-compiling D using a user-provided `ldc2.conf.orig`. |
+| `termux_setup_swift`                            | Setup Swift cross-compiler. |
+| `termux_setup_zig`                              | Setup Zig cross-compiler. |
+| `termux_setup_bpc`                              | Setup Blueprint compiler. |
+| `termux_setup_capnp`                            | Setup Cap'n Proto compiler. |
+| `termux_setup_crystal`                          | Setup Crystal compiler. |
+| `termux_setup_gir`                              | Setup GObject Introspection compiler. |
+| `termux_setup_golang`                           | Setup Go compiler. |
+| `termux_setup_nodejs`                           | Setup NodeJS build tool. |
+| `termux_setup_treesitter`                       | Setup `tree-sitter` build tool. |
+| `termux_setup_pkg_config_wrapper`               | Setup the `pkg-config` build tool to prepend a given directory to `$PKG_CONFIG_LIBDIR`. |
+| `termux_setup_glib_cross_pkg_config_wrapper`    | Setup the `pkg-config` build tool for cross-compiling packages that use GLib. |
+| `termux_setup_wayland_cross_pkg_config_wrapper` | Setup the `pkg-config` build tool for cross-compiling packages that use Wayland. |
+| `termux_setup_proot`                            | Setup `termux-proot-run` build tool to run Android binaries using a minimal Android container. |
+| `termux_setup_no_integrated_as`                 | Setup non-integrated (GNU Binutils) `as` build tool. |
+| `termux_step_create_debscripts__copy_from_dir`  | Copy maintainer scripts from given source to given destination. |
+
+---
+
+&nbsp;
+
+
+
+
+
 ## Build Steps
 
-Order specifies function sequence. 0 order specifies utility functions.
-
-Suborder specifies a function triggered by the main function. Functions with
+Order specifies function sequence. Suborder specifies a function triggered by the main function, possibly conditionally. Functions with
 different suborders are not executed simultaneously.
 
-| Order | Function Name | Overridable | Description |
-| -----:|:-------------:| -----------:|:----------- |
-| 0.1   | `termux_error_exit` | no | Stop script and output error. |
-| 0.2   | `termux_download` | no | Utility function to download any file. |
-| 0.3   | `termux_setup_golang` | no | Setup Go Build environment. |
-| 0.4   | `termux_setup_cmake` | no | Setup CMake configure system. |
-| 0.5   | `termux_setup_ninja` | no | Setup Ninja make system. |
-| 0.6   | `termux_setup_meson` | no | Setup Meson configure system. |
-| 0.7   | `termux_setup_protobuf` | no | Setup Protobuf compiler. |
-| 0.8   | `termux_setup_treesitter` | no | Setup `tree-sitter` CLI. |
-| 0.9   | `termux_setup_rust` | no | Setup Cargo Build. |
-| 0.10   | `termux_setup_ghc_cross_compiler` | no | Setup ghc cross-compiler targeting Android. |
-| 0.11  | `termux_setup_ghc` | no | Setup ghc compiler for host build. |
-| 0.12  | `termux_setup_jailbreak_cabal` | no | Setup `jailbreak-cabal` utility. It is used to remove version constraints from Haskell (with cabal build system)
-| 1     | `termux_step_setup_variables` | no | Setup essential variables like directory locations and flags. |
-| 2     | `termux_step_handle_buildarch` | no | Determine architecture to build for. |
-| 3     | `termux_step_setup_build_folders` | no | Delete old src and build directories if they exist. |
-| 4     | `termux_step_start_build` | no | Initialize build environment. Source package's `build.sh`. |
-| 5     | `termux_step_get_dependencies` | no | Download or build specified dependencies of the package. |
-| 5.1   | `termux_step_get_repo_files` | no | Fetch package repositories information when `-i` or `-I` option was supplied. |
-| 5.2   | `termux_extract_dep_info` | no | Obtain package architecture and version for downloading. |
-| 6     | `termux_step_create_timestamp_file` | no | Make timestamp to determine which files have been installed by the build. |
-| 5.3   | `termux_download_deb_pac` | no | Download dependency package files (`*.deb`/`*.pkg.tar.xz`) for installation. |
-| 6     | `termux_step_get_source` | yes | Obtain package source code and put it in `$TERMUX_PKG_SRCDIR`. |
-| 7.1   | `termux_git_clone_src` | no | Obtain source by git clone, is run if `$TERMUX_PKG_SRCURL` ends with ".git". |
-| 7.2   | `termux_download_src_archive` | no | Download zip or tar archive with package source code. |
-| 7.3   | `termux_unpack_src_archive` | no | Extract downloaded archive into `$TERMUX_PKG_SRCDIR`. |
-| 8     | `termux_step_post_get_source` | yes | Hook to run commands immediately after obtaining source code. |
-| 9     | `termux_step_handle_host_build` | yes | Determine whether a host build is required. |
-| 9.1   | `termux_step_host_build` | yes | Perform a host build. |
-| 10     | `termux_step_setup_toolchain` | no | Setup NDK standalone toolchain. |
-| 11    | `termux_step_patch_package` | no | Apply to source code all `*.patch` files located in package's directory. |
-| 12    | `termux_step_replace_guess_scripts` | no | Replace `config.sub` and `config.guess` scripts. |
-| 13    | `termux_step_pre_configure` | yes | Hook to run commands before source configuration. |
-| 14    | `termux_step_configure` | yes | Configure sources. By default, it determines build system automatically. |
-| 14.1  | `termux_step_configure_haskell_build` | no | Haskell packages build configuration. |
-| 14.2  | `termux_step_configure_autotools` | no | Autotools build configuration. |
-| 14.3  | `termux_step_configure_cmake` | no | CMake build configuration. |
-| 14.4  | `termux_step_configure_meson` | no | Meson build configuration. |
-| 15    | `termux_step_post_configure` | yes | Hook to run commands immediately after configuration. |
-| 16    | `termux_step_make` | yes | Compile the source code. |
-| 17    | `termux_step_make_install` | yes | Install the compiled artifacts. |
-| 18    | `termux_step_post_make_install` | yes | Hook to run commands immediately after installation. |
-| 19    | `termux_step_install_service_scripts` | yes | Installs scripts for termux-services |
-| 20    | `termux_step_install_license` | yes | Link or copy package-specific LICENSE to `./share/doc/$TERMUX_PKG_NAME`. |
-| 21    | `termux_step_copy_into_massagedir` | no with `make_install` | Extract files modified in `$TERMUX__PREFIX`. |
-| 22    | `termux_step_massage` | no | Strip binaries, remove unneeded files. |
-| 22.1  | `termux_create_debian_subpackages` | no | Creates all subpackages (debian format). |
-| 22.2  | `termux_create_pacman_subpackages` | no | Creates all subpackages (pacman format). |
-| 24    | `termux_step_post_massage` | yes | Final hook before creating package file(s) (`*.deb`/`*.pkg.tar.xz`). |
-| 25    | `termux_step_create_debian_package` | no | Create debian package file (`*.deb`). |
-| 25.1  | `termux_step_create_pacman_package` | no | Create pacman package file (`*.pkg.tar.xz`). |
-| 25.2  | `termux_step_create_debscripts` | yes | Create maintainer scripts, e.g. pre/post installation hooks. |
-| 25.3  | `termux_step_create_pacman_install_hook` | no | Convert result of `termux_step_create_debscripts` to pacman-compatible format. |
-| 26    | `termux_step_finish_build` | no | Notification of finish. |
+| Order | Function Name                                  | Overridable | Description |
+|:----- |:---------------------------------------------- |:----------- |:----------- |
+| 1     | `termux_step_setup_variables`                  | no          | Setup essential variables like directory locations and flags. |
+| 1.1   | `termux_step_setup_arch_variables`             | no          | Setup architectural information variables according to the `$TERMUX_ARCH` variable. |
+| 2     | `termux_step_handle_buildarch`                 | no          | Determine architecture to build for. |
+| 3     | `termux_step_start_build`                      | no          | Initialize build environment. Source package's `build.sh`. |
+| 3.1   | `termux_step_setup_pkg_config_libdir`          | no          | Set `$TERMUX_PKG_CONFIG_LIBDIR` environment variable. |
+| 3.2   | `termux_step_setup_build_folders`              | no          | Delete old src and build directories if they exist. |
+| 4     | `termux_step_cleanup_packages`                 | no          | Clean up files from already-built packages. |
+| 5     | `termux_step_get_dependencies`                 | no          | Download or build specified dependencies of the package. |
+| 5.1   | `termux_get_repo_files`                        | no          | Fetch package repositories information when `-i` or `-I` option was supplied. |
+| 5.2   | `termux_extract_dep_info`                      | no          | Obtain package architecture and version for downloading. |
+| 5.3   | `termux_download_deb_pac`                      | no          | Download dependency package files (`*.deb`/`*.pkg.tar.xz`) for installation. |
+| 6     | `termux_step_setup_cgct_environment`           | no          | Install packages if necessary for the full operation of CGCT (glibc-packages). |
+| 7     | `termux_step_override_config_scripts`          | no          | Override files within `$TERMUX__PREFIX` with temporary modifications that will not be packaged. |
+| 8     | `termux_step_create_timestamp_file`            | no          | Make timestamp to determine which files have been installed by the build. |
+| 9     | `termux_step_get_source`                       | yes         | Obtain package source code and put it in `$TERMUX_PKG_SRCDIR`. |
+| 9.1   | `termux_git_clone_src`                         | no          | Obtain source by git clone, is run if `$TERMUX_PKG_SRCURL` ends with ".git". |
+| 9.2   | `termux_download_src_archive`                  | no          | Download zip or tar archive with package source code. |
+| 9.3   | `termux_extract_src_archive`                   | yes         | Extract downloaded archive into `$TERMUX_PKG_SRCDIR`. |
+| 10    | `termux_step_post_get_source`                  | yes         | Hook to run commands immediately after obtaining source code. |
+| 11    | `termux_step_handle_host_build`                | no          | Determine whether a host build is required, and if so, apply any `.patch.beforehostbuild` patches. |
+| 11.1  | `termux_step_host_build`                       | yes         | Perform a build for the native architecture and OS of the system that is running `build-package.sh`. |
+| 12    | `termux_step_setup_toolchain`                  | no          | Setup cross-compilation toolchain for the most common native languages (C, C++, Rust, Go). |
+| 12.1  | `termux_setup_toolchain_23c`                   | no          | Setup legacy NDK standalone toolchain. |
+| 12.2  | `termux_setup_toolchain_29`                    | no          | Setup current NDK standalone toolchain. |
+| 12.3  | `termux_setup_toolchain_gnu`                   | no          | Setup current prefixed GNU/Linux (glibc-packages) standalone toolchain. |
+| 13    | `termux_step_get_dependencies_python`          | no          | Download python dependency modules for compilation. |
+| 14    | `termux_step_patch_package`                    | no          | Apply to source code all `*.patch` files located in package's directory. |
+| 15    | `termux_step_replace_guess_scripts`            | no          | Replace `config.sub` and `config.guess` scripts. |
+| 16    | `termux_step_pre_configure`                    | yes         | Hook to run commands before source configuration. |
+| 17    | `termux_step_setup_multilib_environment`       | no          | Setup alternative build environment for building Multilib packages. |
+| 18    | `termux_step_configure`                        | yes         | Configure sources. By default, it determines build system automatically. |
+| 18.1  | `termux_step_configure_cabal`                  | no          | Haskell packages build configuration. |
+| 18.2  | `termux_step_configure_autotools`              | no          | Autotools build configuration. |
+| 18.3  | `termux_step_configure_cmake`                  | no          | CMake build configuration. |
+| 18.4  | `termux_step_configure_meson`                  | no          | Meson build configuration. |
+| 18.5  | `termux_step_configure_multilib`               | yes         | Multilib build configuration. |
+| 19    | `termux_step_post_configure`                   | yes         | Hook to run commands immediately after configuration. |
+| 20    | `termux_step_make`                             | yes         | Compile the source code. |
+| 20.1  | `termux_step_make_multilib`                    | yes         | Compile the source code for Multilib. |
+| 21    | `termux_step_make_install`                     | yes         | Install the compiled artifacts. |
+| 21.1  | `termux_step_make_install_multilib`            | yes         | Install the compiled artifacts for Multilib. |
+| 22    | `termux_step_post_make_install`                | yes         | Hook to run commands immediately after installation. |
+| 23    | `termux_step_install_pacman_hooks`             | no          | Install ALPM hooks and scripts into the pacman package. |
+| 24    | `termux_step_install_service_scripts`          | yes         | Install scripts for termux-services |
+| 25    | `termux_step_install_license`                  | yes         | Link or copy package-specific LICENSE to `./share/doc/$TERMUX_PKG_NAME`. |
+| 26    | `termux_step_copy_into_massagedir`             | no          | Extract files modified in `$TERMUX__PREFIX`. |
+| 27    | `termux_step_pre_massage`                      | yes         | Hook to run commands before massaging. |
+| 28    | `termux_step_massage`                          | no          | Strip binaries, remove unneeded files. |
+| 28.1  | `termux_step_strip_elf_symbols`                | yes         | Strip symbols from release-mode ELF binaries. |
+| 28.2  | `termux_step_elf_cleaner`                      | no          | Remove ELF entries unsupported by Android's run-time linker. |
+| 28.3  | `termux_create_debian_subpackages`             | no          | Creates all subpackages (debian format). |
+| 28.4  | `termux_create_pacman_subpackages`             | no          | Creates all subpackages (pacman format). |
+| 29    | `termux_step_post_massage`                     | yes         | Final hook before creating package file(s) (`*.deb`/`*.pkg.tar.xz`). |
+| 30    | `termux_step_create_debian_package`            | no          | Create debian package file (`*.deb`). |
+| 30.1  | `termux_step_create_debscripts`                | yes         | Create maintainer scripts, e.g. pre/post installation hooks. |
+| 30.2  | `termux_step_update_alternatives`              | no          | Update maintainer scripts to add code for alternatives. |
+| 30.3  | `termux_step_create_python_debscripts`         | no          | Update maintainer scripts to add code for python packages. |
+| 30.4  | `termux_step_create_pacman_package`            | no          | Create pacman package file (`*.pkg.tar.xz`). |
+| 30.5  | `termux_step_create_pacman_install_hook`       | no          | Convert result of `termux_step_create_debscripts` to pacman-compatible format. |
+| 31    | `termux_step_finish_build`                     | no          | Notification of finish. |
 
 ---
 
