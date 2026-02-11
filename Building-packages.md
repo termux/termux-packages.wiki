@@ -16,6 +16,7 @@ Once the build environment has been properly [set up](./Build-environment), then
 - [Build Command Options](#build-command-options)
 - [Build Command Config](#build-command-config)
 - [Build Process](#build-process)
+- [Build Utility Functions](#build-utility-functions)
 - [Build Steps](#build-steps)
 - [Build Local Package](#build-local-package)
 - [CI/CD Tags](#cicd-tags)
@@ -327,7 +328,7 @@ Build starts at the moment of execution of `./build-package.sh` script and is sp
 
 
 
-## Utility Functions
+## Build Utility Functions
 
 Utility functions can usually be used in any sequence and are not always necessary to call from `build.sh` explicitly, but when that is necessary, they should usually (but not always) be used within `termux_step_pre_configure`, depending on the situation. Utility functions are not overridable.
 
