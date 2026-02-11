@@ -432,9 +432,10 @@ different suborders are not executed simultaneously.
 | 27    | `termux_step_pre_massage`                      | yes         | Hook to run commands before massaging. |
 | 28    | `termux_step_massage`                          | no          | Strip binaries, remove unneeded files. |
 | 28.1  | `termux_step_strip_elf_symbols`                | yes         | Strip symbols from release-mode ELF binaries. |
-| 28.2  | `termux_step_elf_cleaner`                      | no          | Remove ELF entries unsupported by Android's run-time linker. |
-| 28.3  | `termux_create_debian_subpackages`             | no          | Creates all subpackages (debian format). |
-| 28.4  | `termux_create_pacman_subpackages`             | no          | Creates all subpackages (pacman format). |
+| 28.2  | `termux_step_elf_cleaner`                      | no          | Remove ELF entries unsupported by Android's run-time linker from binaries in common installation paths. |
+| 28.3  | `termux_step_elf_cleaner__from_paths`          | no          | Remove unsupported ELF entries from ELFs at given paths. |
+| 28.4  | `termux_create_debian_subpackages`             | no          | Creates all subpackages (debian format). |
+| 28.5  | `termux_create_pacman_subpackages`             | no          | Creates all subpackages (pacman format). |
 | 29    | `termux_step_post_massage`                     | yes         | Final hook before creating package file(s) (`*.deb`/`*.pkg.tar.xz`). |
 | 30    | `termux_step_create_debian_package`            | no          | Create debian package file (`*.deb`). |
 | 30.1  | `termux_step_create_debscripts`                | yes         | Create maintainer scripts, e.g. pre/post installation hooks. |
