@@ -512,7 +512,7 @@ TERMUX_PKG_SHA256=SKIP_CHECKSUM # May not be needed for source file format.
 
 Create a source directory or file on the local filesystem for the package that needs to be compiled.
 
-If building inside the [`termux-packages` docker container], like off-device, then the **source must be under the `termux-packages` repo root directory**, otherwise it will not be mounted inside the `docker` container and wouldn't exist (No, a symlink to an outside directory will not work, but there are [ways](https://stackoverflow.com/a/77944759/14686958) to mount directories into  the mount namepsace of an existing docker `bash` process, which is planned to be supported in future). Termux reserves the `sources` sub directory for local source directories, but a different directory can be used too, but it will require making appropriate changes to commands below.
+If building inside the [`termux-packages` docker container], like off-device, then the **source must be under the `termux-packages` repo root directory**, otherwise it will not be mounted inside the `docker` container and wouldn't exist (No, a symlink to an outside directory will not work, but there are [ways](https://stackoverflow.com/a/77944759/14686958) to mount directories into  the mount namespace of an existing docker `bash` process, which is planned to be supported in future). Termux reserves the `sources` sub directory for local source directories, but a different directory can be used too, but it will require making appropriate changes to commands below.
 
 Make sure current working directory is the root directory of `termux-packages` repo directory before running below commands.
 
