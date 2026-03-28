@@ -110,8 +110,9 @@ To build `termux-app` with the custom bootstrap build, run `Build` -> `Clean Pro
 
 - However, there are some exceptions for the library `qt6-qtbase`.
   - When `qt6-qtbase` is updated to a new version, all other packages with `qt6-` at the start of their names should also be updated, even if only the '`Z`' ("patch") value in the version number format `X.Y.Z` is changed. 
-  - Additionally, these four packages are known to regularly require recompiling, and should be revision-bumped to recompile and redeploy in Termux, every single time that `qt6-qtbase` is updated to a new version, even if that version is described by upstream Qt release notes as "ABI compatible" with another Qt version (for example Qt 6.9<->6.10), and even if only the '`Z`' ("patch") value in the version number format `X.Y.Z` is changed (for example Qt 6.9.0<->6.9.1).
+  - Additionally, these five packages are known to regularly require recompiling, and should be revision-bumped to recompile and redeploy in Termux, every single time that `qt6-qtbase` is updated to a new version, even if that version is described by upstream Qt release notes as "ABI compatible" with another Qt version (for example Qt 6.9<->6.10), and even if only the '`Z`' ("patch") value in the version number format `X.Y.Z` is changed (for example Qt 6.9.0<->6.9.1).
     - `libqtxdg`
     - `lxqt-panel`
     - `lxqt-qtplugin`
     - `qt6ct`
+    - `qt-creator`
