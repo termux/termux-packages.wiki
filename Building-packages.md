@@ -341,6 +341,7 @@ Utility functions can usually be used in any sequence and are not always necessa
 | `termux_setup_meson`                            | Setup Meson configure system. |
 | `termux_setup_ninja`                            | Setup Ninja make system. |
 | `termux_setup_gn`                               | Setup GN build system. |
+| `termux_setup_build_python`                     | Setup Python for cross-compiling. |
 | `termux_setup_python_pip`                       | Setup Pip build system. |
 | `termux_setup_rust`                             | Setup Cargo build system. |
 | `termux_setup_cargo_c`                          | Setup Cargo C-ABI applet. |
