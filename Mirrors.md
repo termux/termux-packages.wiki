@@ -576,16 +576,6 @@ Updated four times per day.
 | [Root](https://github.com/termux/termux-root-packages) | `deb https://termux.librehat.com/apt/termux-root root stable` |
 | [X11](https://github.com/termux/x11-packages)          | `deb https://termux.librehat.com/apt/termux-x11 x11 main`     |
 
-##### Mirror by [A1batross](https://github.com/a1batross)
-
-Updated four times per day.
-
-| Repository                                             | sources.list entry                                         |
-|:-------------------------------------------------------|:-----------------------------------------------------------|
-| [Main](https://github.com/termux/termux-packages)      | `deb https://termux.mentality.rip/termux-main stable main` |
-| [Root](https://github.com/termux/termux-root-packages) | `deb https://termux.mentality.rip/termux-root root stable` |
-| [X11](https://github.com/termux/x11-packages)          | `deb https://termux.mentality.rip/termux-x11 x11 main`     |
-
 
 #### Mirrors in North america
 
