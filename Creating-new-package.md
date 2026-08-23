@@ -79,10 +79,12 @@ TERMUX_PKG_DESCRIPTION="Classic UNIX line editor"
 TERMUX_PKG_LICENSE="GPL-2.0"
 
 # Who maintains the package.
-# Specify yourself (Github nick, or name + email) if you wish to maintain the
-# package, fix its bugs, etc. Otherwise specify "@termux".
-# Please note that unofficial repositories are not allowed to reference @termux
-# as their maintainer.
+# You can either:
+# - Specify yourself (using Git author format `Name or Pseudonym <email@provider.tld>`)
+#   if you wish to maintain the package, fix its bugs, etc.
+# - Otherwise specify `@termux"`.
+#   Please note that unofficial repositories should not reference @termux
+#   as their maintainer since it refers to this repository only.
 # See also:
 # - https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-maintainer
 # - https://www.debian.org/doc/debian-policy/ch-binary.html#s-maintainer
@@ -92,7 +94,7 @@ TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION=1.15
 
 # URL to archive with source code.
-TERMUX_PKG_SRCURL=https://mirrors.kernel.org/gnu/ed/ed-${TERMUX_PKG_VERSION}.tar.lz
+TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/ed/ed-${TERMUX_PKG_VERSION}.tar.lz"
 
 # SHA-256 checksum of the source code archive.
 TERMUX_PKG_SHA256=ad4489c0ad7a108c514262da28e6c2a426946fb408a3977ef1ed34308bdfd174
