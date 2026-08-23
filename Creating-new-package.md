@@ -80,9 +80,9 @@ TERMUX_PKG_LICENSE="GPL-2.0"
 
 # Who maintains the package.
 # You can either:
-# - Specify yourself (using Git author format `Name or Pseudonym <email@provider.tld>`)
+# - Specify yourself (using Git author format "Name or Pseudonym <email@provider.tld>")
 #   if you wish to maintain the package, fix its bugs, etc.
-# - Otherwise specify `@termux"`.
+# - Otherwise specify "@termux".
 #   Please note that unofficial repositories should not reference @termux
 #   as their maintainer since it refers to this repository only.
 # See also:
