@@ -347,7 +347,6 @@ Utility functions can usually be used in any sequence and are not always necessa
 | `termux_setup_cargo_c`                          | Setup Cargo C-ABI applet. |
 | `termux_setup_xmake`                            | Setup XMake build system. |
 | `termux_setup_cabal`                            | Setup Cabal build system. |
-| `termux_setup_jailbreak_cabal`                  | Setup `jailbreak-cabal` utility for removing version constraints from Haskell. |
 | `termux_setup_ghc`                              | Setup Haskell cross-compiler. |
 | `termux_setup_ghc_iserv`                        | Setup external interpreter to cross-compile haskell-template. |
 | `termux_setup_dotnet`                           | Setup .NET cross-compiler. |
