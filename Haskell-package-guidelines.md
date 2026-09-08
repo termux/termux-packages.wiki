@@ -53,14 +53,15 @@ termux_step_post_configure() {
  if [[ "$TERMUX_ON_DEVICE_BUILD" == false ]]; then # We do not need iserv for on device builds.
   termux_setup_ghc_iserv
   cat <<-EOF >>cabal.project.local
-   package *
+    package *
        ghc-options: -fexternal-interpreter -pgmi=$(command -v termux-ghc-iserv)
   EOF
- fi
+  fi
 }
 ```
 
-> **Note**: `aosp-libs` must be in `TERMUX_PKG_BUILD_DEPENDS` for `proot` (and indirectly this) to work.
+> [!IMPORTANT]
+> `aosp-libs` must be in `TERMUX_PKG_BUILD_DEPENDS` for `proot` (and indirectly this) to work.
 
 ## Common patterns
 
@@ -85,13 +86,13 @@ termux_step_post_configure() {
 
 ### Changing `Custom` to `Simple` build-type
 
-Dependencies using `build-type: Custom` in their `.cabal` file cannot be cross-compiled (Custom Setup requires running Haskell code on the host to configure the package). The workaround is to patch them to `Simple`:
+Packages or their dependencies using `build-type: Custom` cannot be cross-compiled (Custom Setup requires running Haskell code on the host). The workaround is to patch them to `Simple`:
 
 ```bash
 sed -i -E 's|(build-type:\s*)Custom|\1Simple|' some-package/some-package.cabal
 ```
 
-and then write their custom configuration/build using bash. For example, see [git-annex](https://github.com/termux/termux-packages/tree/22a68249785372d643b996df34cb0ab4e9952b13/packages/git-annex).
+and then write their custom configuration/build using bash. For example, see [git-annex](https://github.com/termux/termux-packages/tree/22a68249785372d643b996df34cb0ab4e9952b13/packages/git-annex)
 
 ### Common runtime dependencies
 
@@ -102,11 +103,6 @@ All Haskell packages need these runtime dependencies:
 - libgmp
 - libandroid-utimes
 
-Some which uses `semaphore` requires:
+Some, which uses `semaphore` requires:
 
 - libandroid-posix-semaphore
-
-## Notes
-
-- On-device builds use the system-installed `ghc` and do not need `iserv`.
-- If a package uses Template Haskell (even transitively through dependencies), you must set up `iserv` as described above.
