@@ -496,16 +496,6 @@ Hosted in Falkenstein, Germany. Updated once per 2 hours, 1Gbp/s and support IPV
 | [Root](https://github.com/termux/termux-root-packages) | `deb https://mirror.sunred.org/termux/termux-root root stable` |
 | [X11](https://github.com/termux/x11-packages)          | `deb https://mirror.sunred.org/termux/termux-x11 x11 main`     |
 
-##### Mirror by [sahilister](https://github.com/sahilister)
-
-Hosted in Falkenstein, Germany. Updated every 6 hours, 1Gbp/s and support IPV4/IPV6.
-
-| Repository                                             | sources.list entry                                                     |
-|:-------------------------------------------------------|:-----------------------------------------------------------------------|
-| [Main](https://github.com/termux/termux-packages)      | `deb https://mirrors.de.sahilister.net/termux/termux-main stable main` |
-| [Root](https://github.com/termux/termux-root-packages) | `deb https://mirrors.de.sahilister.net/termux/termux-root root stable` |
-| [X11](https://github.com/termux/x11-packages)          | `deb https://mirrors.de.sahilister.net/termux/termux-x11 x11 main`     |
-
 ##### Mirror by [M3DZIK](https://github.com/M3DZIK)
 
 Hosted in Frankfurt, Germany, Updated every 15 minutes. 4Gbp/s and is IPV4 only.
