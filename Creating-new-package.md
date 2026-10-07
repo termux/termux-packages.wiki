@@ -299,6 +299,7 @@ Additional notes about subpackages:
 | 11    | `TERMUX_SUBPKG_PLATFORM_INDEPENDENT` | no | Whether to treat subpackage as platform independent. Default is **false**. |
 | 12    | `TERMUX_SUBPKG_INCLUDE` | yes | A space or newline separated list of files to be included in subpackage. |
 | 13    | `TERMUX_SUBPKG_CONFFILES` | no | A space or newline separated list of package configuration files that should not be overwritten on update. |
+| 14    | `TERMUX_SUBPKG_REPO` | no | Repository to publish subpackage to: `main`, `x11` or `root`. By default subpackage is published to the repository of its parent package. |
 
 ## &nbsp;
 
