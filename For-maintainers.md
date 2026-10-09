@@ -117,5 +117,6 @@ To build `termux-app` with the custom bootstrap build, run `Build` -> `Clean Pro
     - `qt6ct`
     - `qt-creator`
     - `kdeplasma-addons`
+    - `plasma-integration`
     - `plasma-workspace`
     - `powerdevil`
