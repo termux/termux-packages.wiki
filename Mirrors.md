@@ -695,3 +695,16 @@ Hosted in Nizhny Novgorod, Russia. Updated four times per day.
 | [Root](https://github.com/termux/termux-root-packages) | `deb https://repository.su/termux/termux-root/ root stable` |
 | [X11](https://github.com/termux/x11-packages)          | `deb https://repository.su/termux/termux-x11/ x11 main`     |
 
+
+#### Mirrors in South america
+
+##### Mirror by [Federal University of São Carlos : https://github.com/ufscar/mirror]()
+
+Hosted in São Carlos, São Paulo, Brazil. Updated every 1 hours. 20Gbp/s and support IPV4 and IPV6.
+
+| Repository                                             | sources.list entry                                             |
+|:-------------------------------------------------------|:---------------------------------------------------------------|
+| [Main](https://github.com/termux/termux-packages)      | `deb https://mirror.ufscar.br/termux/termux-main/ stable main` |
+| [Root](https://github.com/termux/termux-root-packages) | `deb https://mirror.ufscar.br/termux/termux-root/ root stable` |
+| [X11](https://github.com/termux/x11-packages)          | `deb https://mirror.ufscar.br/termux/termux-x11/ x11 main`     |
+
