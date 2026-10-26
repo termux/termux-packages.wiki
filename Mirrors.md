@@ -571,7 +571,7 @@ Updated four times per day.
 
 ##### Mirror by [GNLUG](https://gnlug.org/)
 
-Hosted in Ashburn, VA, United States. Updated every 6 hours, 1 Gbps and support IPV4/IPV6/RSYNC.
+Hosted in Vint Hill, VA, United States. Updated every 4 hours, 500 Mbps and support IPV4/IPV6/RSYNC.
 
 | Repository                                             | sources.list entry                                         |
 |:-------------------------------------------------------|:-----------------------------------------------------------|
