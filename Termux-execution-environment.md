@@ -567,7 +567,7 @@ case "$mode" in ''|*[!1-3]*) echo "mode '$mode' passed is invalid. It must be be
 local -a paths=();
 { [ "$mode" = "1" ] || [ "$mode" = "3" ]; } && paths+=("${TERMUX__PREFIX:-$PREFIX}");
 { [ "$mode" = "2" ] || [ "$mode" = "3" ]; } && { [ -d "/system/lib64"  ] && paths+=("/system/lib64"); paths+=("/system/lib"); };
-{ while IFS= read -r -d '' lib; do echo "$lib"; nm --dynamic --extern-only --defined-only --demangle "$@" -- "$lib" 2>/dev/null | grep -E -- "$symbol" | grep -v " U "; done < <(find "${paths[@]}" -name "*.so" -print0 2>/dev/null); } | grep -E -B 1 -- "$symbol"
+{ while IFS= read -r -d '' lib; do echo "$lib"; nm --dynamic --extern-only --defined-only "$@" "$lib" 2>/dev/null | grep -E -- "$symbol" | grep -v " U "; done < <(find "${paths[@]}" -name "*.so" -print0 2>/dev/null); } | grep -E -B 1 -- "$symbol"
 }
 
 # search_static_symbol symbol_name_regex mode [additional_nm_options]
@@ -578,7 +578,7 @@ case "$mode" in ''|*[!1-3]*) echo "mode '$mode' passed is invalid. It must be be
 local -a paths=();
 { [ "$mode" = "1" ] || [ "$mode" = "3" ]; } && paths+=("${TERMUX__PREFIX:-$PREFIX}");
 { [ "$mode" = "2" ] || [ "$mode" = "3" ]; } && { [ -d "/system/lib64"  ] && paths+=("/system/lib64"); paths+=("/system/lib"); };
-{ while IFS= read -r -d '' lib; do echo "$lib"; nm --demangle --defined-only "$@" -- "$lib" 2>/dev/null | grep -E -- "$symbol" | grep -v " U "; done < <(find "${paths[@]}" -name "*.a" -print0 2>/dev/null); } | grep -E -B 1 -- "$symbol"
+{ while IFS= read -r -d '' lib; do echo "$lib"; nm --defined-only "$@" "$lib" 2>/dev/null | grep -E -- "$symbol" | grep -v " U "; done < <(find "${paths[@]}" -name "*.a" -print0 2>/dev/null); } | grep -E -B 1 -- "$symbol"
 }
 
 
@@ -586,14 +586,14 @@ local -a paths=();
 list_dynamic_symbols() {
 local library="$1"; shift 1;
 [ -z "$library" ] && { echo "library not passed." 1>&2; return 1; };
-nm --dynamic --extern-only --defined-only --demangle "$@" -- "$library"
+nm --dynamic --extern-only --defined-only "$@" "$library"
 }
 
 # list_static_symbols library_path [additional_nm_options]
 list_static_symbols() {
 local library="$1"; shift 1;
 [ -z "$library" ] && { echo "library not passed." 1>&2; return 1; };
-nm --demangle --defined-only "$@" -- "$library"
+nm --defined-only "$@" "$library"
 }
 
 
@@ -638,6 +638,23 @@ list_library_dependencies "$TERMUX__PREFIX/bin/bash" 0
 
 # List `bash` recursive dynamic library dependencies
 list_library_dependencies "$TERMUX__PREFIX/bin/bash" 1
+```
+
+**Mangled vs Demangled Symbols**
+
+The `search_*_symbol`/`list_*_symbols` methods that use `nm` command search/list mangled symbols by default and `grep` on the same for output. `nm` defaults to [`--no-demangle`](https://manpages.debian.org/testing/binutils-common/nm.1.en.html#no) flag. If a demangled symbol needs to be searched or listed, pass the `--demangle` flag as `additional_nm_options`. To convert an existing mangled symbol to a demangled one, the [`c++filt`](https://manpages.debian.org/testing/binutils-common/c++filt.1.en.html) command can be used.
+
+```shell
+$ search_dynamic_symbol "_ZNKSt13runtime_error4whatEv" 1
+/data/data/com.termux/files/usr/lib/libc++_shared.so
+000000000009d070 T _ZNKSt13runtime_error4whatEv
+
+$ c++filt _ZNKSt13runtime_error4whatEv
+std::runtime_error::what() const
+
+$ search_dynamic_symbol "std::runtime_error::what()" 1 --demangle
+/data/data/com.termux/files/usr/lib/libc++_shared.so
+000000000009d070 T std::runtime_error::what() const
 ```
 
 ---
