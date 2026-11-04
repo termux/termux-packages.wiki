@@ -642,7 +642,7 @@ list_library_dependencies "$TERMUX__PREFIX/bin/bash" 1
 
 **Mangled vs Demangled Symbols**
 
-The `search_*_symbol`/`list_*_symbols` methods that use `nm` command search/list mangled symbols by default and `grep` on the same for output. `nm` defaults to [`--no-demangle`](https://manpages.debian.org/testing/binutils-common/nm.1.en.html#no) flag. If a demangled symbol needs to be searched or listed, pass the `--demangle` flag as `additional_nm_options`. To convert an existing mangled symbol to a demangled one, the [`c++filt`](https://manpages.debian.org/testing/binutils-common/c++filt.1.en.html) command can be used.
+The `search_*_symbol`/`list_*_symbols` methods that use `nm` command search/list mangled symbols by default and `grep` on the same for output. `nm` defaults to [`--no-demangle`](https://manpages.debian.org/testing/binutils-common/nm.1.en.html#no) flag. If a demangled symbol needs to be searched or listed, pass the [`--demangle`](https://manpages.debian.org/testing/binutils-common/nm.1.en.html#demangle_=) flag as `additional_nm_options`. To convert an existing mangled symbol to a demangled one, the [`c++filt`](https://manpages.debian.org/testing/binutils-common/c++filt.1.en.html) command can be used.
 
 ```shell
 $ search_dynamic_symbol "_ZNKSt13runtime_error4whatEv" 1
